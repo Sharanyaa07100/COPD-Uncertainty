@@ -202,7 +202,7 @@ export default function Predict() {
     <div className="predict">
       <section className="hero">
         <div className="eyebrow"><span className="eyebrow-dot" /> COPD SCREENING ESTIMATE</div>
-        <h1>COPD Phenotyping – Reliable classification with interpretable clinical insights</h1>
+        <h1>Chronic Obstructive Pulmonary Disease Phenotyping – Using Explainable Ensemble Learning with Uncertainty Quantification</h1>
         <p>
           Answer five questions. An ensemble model trained on NHANES 2021–2023 adults aged 20 and over
           estimates the probability of COPD, places the patient in a risk phenotype, and shows how
