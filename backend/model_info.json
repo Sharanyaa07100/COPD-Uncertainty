@@ -1,4 +1,39 @@
 {
+  "model": {
+    "name": "Soft-voting ensemble: logistic regression + random forest + gradient boosting",
+    "factor_source": "Standardized coefficients of the logistic regression member",
+    "deployed_rule": "Ensemble deployed because its CV AUC is within 0.005 of the best single model.",
+    "comparison": {
+      "Logistic regression": {
+        "cv_roc_auc_mean": 0.83,
+        "cv_roc_auc_sd": 0.016,
+        "test_roc_auc": 0.798,
+        "test_pr_auc": 0.267,
+        "test_brier": 0.0608
+      },
+      "Random forest": {
+        "cv_roc_auc_mean": 0.822,
+        "cv_roc_auc_sd": 0.016,
+        "test_roc_auc": 0.779,
+        "test_pr_auc": 0.243,
+        "test_brier": 0.062
+      },
+      "Gradient boosting": {
+        "cv_roc_auc_mean": 0.822,
+        "cv_roc_auc_sd": 0.016,
+        "test_roc_auc": 0.794,
+        "test_pr_auc": 0.23,
+        "test_brier": 0.062
+      },
+      "Ensemble (soft vote)": {
+        "cv_roc_auc_mean": 0.831,
+        "cv_roc_auc_sd": 0.016,
+        "test_roc_auc": 0.794,
+        "test_pr_auc": 0.249,
+        "test_brier": 0.0612
+      }
+    }
+  },
   "sample": {
     "adults_20plus": 7793,
     "complete_cases": 5946,
@@ -8,53 +43,580 @@
   "test": {
     "n": 1190,
     "cases": 87,
-    "roc_auc": 0.798,
-    "roc_auc_ci_low": 0.751,
-    "roc_auc_ci_high": 0.838,
-    "pr_auc": 0.267,
+    "roc_auc": 0.794,
+    "roc_auc_ci_low": 0.747,
+    "roc_auc_ci_high": 0.834,
+    "pr_auc": 0.249,
     "chance_pr_auc": 0.073
+  },
+  "classification": {
+    "referral_cutoff": {
+      "threshold_percent": 2.22,
+      "tp": 81,
+      "fp": 641,
+      "fn": 6,
+      "tn": 462,
+      "accuracy_percent": 45.6,
+      "sensitivity_percent": 93.1,
+      "specificity_percent": 41.9,
+      "precision_percent": 11.2,
+      "npv_percent": 98.7,
+      "f1": 0.2,
+      "balanced_accuracy": 0.675,
+      "mcc": 0.186
+    },
+    "default_0_5": {
+      "threshold_percent": 50.0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 85,
+      "tn": 1102,
+      "accuracy_percent": 92.8,
+      "sensitivity_percent": 2.3,
+      "specificity_percent": 99.9,
+      "precision_percent": 66.7,
+      "npv_percent": 92.8,
+      "f1": 0.044,
+      "balanced_accuracy": 0.511,
+      "mcc": 0.115
+    },
+    "majority_baseline_accuracy_percent": 92.7,
+    "brier": 0.0612,
+    "brier_prevalence_baseline": 0.0678
   },
   "calibration": [
     {
-      "predicted": 0.004,
-      "observed": 0.0
+      "predicted": 0.003,
+      "observed": 0.008
     },
     {
-      "predicted": 0.008,
-      "observed": 0.017
+      "predicted": 0.005,
+      "observed": 0.008
     },
     {
-      "predicted": 0.014,
-      "observed": 0.017
+      "predicted": 0.01,
+      "observed": 0.008
     },
     {
-      "predicted": 0.02,
+      "predicted": 0.017,
       "observed": 0.025
     },
     {
-      "predicted": 0.028,
+      "predicted": 0.026,
+      "observed": 0.017
+    },
+    {
+      "predicted": 0.041,
       "observed": 0.034
     },
     {
-      "predicted": 0.039,
-      "observed": 0.025
+      "predicted": 0.067,
+      "observed": 0.143
     },
     {
-      "predicted": 0.061,
-      "observed": 0.084
+      "predicted": 0.097,
+      "observed": 0.101
     },
     {
-      "predicted": 0.095,
-      "observed": 0.118
+      "predicted": 0.146,
+      "observed": 0.126
     },
     {
-      "predicted": 0.136,
-      "observed": 0.151
-    },
-    {
-      "predicted": 0.288,
+      "predicted": 0.284,
       "observed": 0.261
     }
+  ],
+  "roc_curve": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0018,
+      0.0115
+    ],
+    [
+      0.0063,
+      0.092
+    ],
+    [
+      0.0109,
+      0.1034
+    ],
+    [
+      0.0145,
+      0.1264
+    ],
+    [
+      0.0163,
+      0.1494
+    ],
+    [
+      0.0172,
+      0.1724
+    ],
+    [
+      0.0209,
+      0.1839
+    ],
+    [
+      0.0218,
+      0.2069
+    ],
+    [
+      0.0317,
+      0.2184
+    ],
+    [
+      0.0335,
+      0.2414
+    ],
+    [
+      0.039,
+      0.2529
+    ],
+    [
+      0.0462,
+      0.2759
+    ],
+    [
+      0.0562,
+      0.2874
+    ],
+    [
+      0.0662,
+      0.3103
+    ],
+    [
+      0.0725,
+      0.3333
+    ],
+    [
+      0.0762,
+      0.3563
+    ],
+    [
+      0.0943,
+      0.3678
+    ],
+    [
+      0.097,
+      0.3908
+    ],
+    [
+      0.1061,
+      0.4023
+    ],
+    [
+      0.1079,
+      0.4253
+    ],
+    [
+      0.1233,
+      0.4253
+    ],
+    [
+      0.1242,
+      0.4483
+    ],
+    [
+      0.1405,
+      0.4598
+    ],
+    [
+      0.1442,
+      0.4943
+    ],
+    [
+      0.1505,
+      0.5057
+    ],
+    [
+      0.1695,
+      0.5287
+    ],
+    [
+      0.1895,
+      0.5402
+    ],
+    [
+      0.2131,
+      0.5747
+    ],
+    [
+      0.2248,
+      0.5862
+    ],
+    [
+      0.2357,
+      0.6092
+    ],
+    [
+      0.2529,
+      0.6207
+    ],
+    [
+      0.2611,
+      0.6322
+    ],
+    [
+      0.2675,
+      0.6552
+    ],
+    [
+      0.2811,
+      0.6897
+    ],
+    [
+      0.2847,
+      0.7011
+    ],
+    [
+      0.301,
+      0.7241
+    ],
+    [
+      0.3101,
+      0.7356
+    ],
+    [
+      0.3119,
+      0.7586
+    ],
+    [
+      0.3146,
+      0.7701
+    ],
+    [
+      0.3173,
+      0.7931
+    ],
+    [
+      0.3246,
+      0.7931
+    ],
+    [
+      0.33,
+      0.8276
+    ],
+    [
+      0.3481,
+      0.8391
+    ],
+    [
+      0.359,
+      0.8621
+    ],
+    [
+      0.4216,
+      0.8736
+    ],
+    [
+      0.4515,
+      0.8966
+    ],
+    [
+      0.4606,
+      0.908
+    ],
+    [
+      0.5041,
+      0.9195
+    ],
+    [
+      0.5422,
+      0.931
+    ],
+    [
+      0.5875,
+      0.931
+    ],
+    [
+      0.5929,
+      0.9425
+    ],
+    [
+      0.5975,
+      0.9425
+    ],
+    [
+      0.6754,
+      0.954
+    ],
+    [
+      0.68,
+      0.977
+    ],
+    [
+      0.7044,
+      0.977
+    ],
+    [
+      0.7543,
+      0.977
+    ],
+    [
+      0.7833,
+      0.977
+    ],
+    [
+      0.8731,
+      0.9885
+    ],
+    [
+      0.9356,
+      1.0
+    ]
+  ],
+  "pr_curve": [
+    [
+      1.0,
+      0.0731
+    ],
+    [
+      1.0,
+      0.0743
+    ],
+    [
+      1.0,
+      0.0755
+    ],
+    [
+      1.0,
+      0.0768
+    ],
+    [
+      1.0,
+      0.0782
+    ],
+    [
+      0.9885,
+      0.0786
+    ],
+    [
+      0.9885,
+      0.08
+    ],
+    [
+      0.9885,
+      0.0814
+    ],
+    [
+      0.977,
+      0.082
+    ],
+    [
+      0.977,
+      0.0835
+    ],
+    [
+      0.977,
+      0.0851
+    ],
+    [
+      0.977,
+      0.0867
+    ],
+    [
+      0.977,
+      0.0884
+    ],
+    [
+      0.977,
+      0.0903
+    ],
+    [
+      0.977,
+      0.0924
+    ],
+    [
+      0.977,
+      0.0944
+    ],
+    [
+      0.977,
+      0.0965
+    ],
+    [
+      0.977,
+      0.0987
+    ],
+    [
+      0.977,
+      0.1011
+    ],
+    [
+      0.954,
+      0.101
+    ],
+    [
+      0.954,
+      0.1034
+    ],
+    [
+      0.954,
+      0.1059
+    ],
+    [
+      0.954,
+      0.1085
+    ],
+    [
+      0.9425,
+      0.1099
+    ],
+    [
+      0.931,
+      0.1119
+    ],
+    [
+      0.931,
+      0.1149
+    ],
+    [
+      0.931,
+      0.1181
+    ],
+    [
+      0.931,
+      0.1216
+    ],
+    [
+      0.9195,
+      0.1236
+    ],
+    [
+      0.908,
+      0.1258
+    ],
+    [
+      0.908,
+      0.1297
+    ],
+    [
+      0.908,
+      0.1339
+    ],
+    [
+      0.8851,
+      0.1351
+    ],
+    [
+      0.8851,
+      0.1397
+    ],
+    [
+      0.8736,
+      0.1429
+    ],
+    [
+      0.8736,
+      0.1481
+    ],
+    [
+      0.8736,
+      0.1538
+    ],
+    [
+      0.8621,
+      0.1579
+    ],
+    [
+      0.8391,
+      0.1601
+    ],
+    [
+      0.8276,
+      0.1648
+    ],
+    [
+      0.7816,
+      0.1635
+    ],
+    [
+      0.7241,
+      0.1587
+    ],
+    [
+      0.7126,
+      0.164
+    ],
+    [
+      0.6667,
+      0.1616
+    ],
+    [
+      0.6207,
+      0.1588
+    ],
+    [
+      0.6092,
+      0.1656
+    ],
+    [
+      0.5977,
+      0.1728
+    ],
+    [
+      0.5632,
+      0.1738
+    ],
+    [
+      0.5632,
+      0.1863
+    ],
+    [
+      0.5287,
+      0.1885
+    ],
+    [
+      0.5172,
+      0.2
+    ],
+    [
+      0.4943,
+      0.2087
+    ],
+    [
+      0.4598,
+      0.2139
+    ],
+    [
+      0.4253,
+      0.2216
+    ],
+    [
+      0.3908,
+      0.2297
+    ],
+    [
+      0.3678,
+      0.2481
+    ],
+    [
+      0.3448,
+      0.2727
+    ],
+    [
+      0.2989,
+      0.2857
+    ],
+    [
+      0.2644,
+      0.3194
+    ],
+    [
+      0.2184,
+      0.3585
+    ],
+    [
+      0.1724,
+      0.4412
+    ],
+    [
+      0.092,
+      0.5333
+    ]
   ],
   "subgroups": [
     {
@@ -62,16 +624,16 @@
       "group": "Male",
       "n": 554,
       "cases": 39,
-      "roc_auc": 0.797,
-      "pr_auc": 0.226
+      "roc_auc": 0.792,
+      "pr_auc": 0.211
     },
     {
       "group_type": "Sex",
       "group": "Female",
       "n": 636,
       "cases": 48,
-      "roc_auc": 0.796,
-      "pr_auc": 0.329
+      "roc_auc": 0.794,
+      "pr_auc": 0.307
     },
     {
       "group_type": "Race / ethnicity",
@@ -94,8 +656,8 @@
       "group": "Non-Hispanic White",
       "n": 723,
       "cases": 62,
-      "roc_auc": 0.777,
-      "pr_auc": 0.283
+      "roc_auc": 0.773,
+      "pr_auc": 0.275
     },
     {
       "group_type": "Race / ethnicity",
@@ -110,8 +672,8 @@
       "group": "Other / multiracial",
       "n": 139,
       "cases": 10,
-      "roc_auc": 0.875,
-      "pr_auc": 0.407
+      "roc_auc": 0.876,
+      "pr_auc": 0.405
     }
   ],
   "coefficients": {
@@ -121,16 +683,105 @@
     "BMXBMI": 0.278,
     "current_smoker": 0.321
   },
+  "odds_ratio_per_sd": {
+    "RIDAGEYR": 2.42,
+    "SMQ020_ever": 1.95,
+    "MCQ010_asthma": 1.73,
+    "BMXBMI": 1.32,
+    "current_smoker": 1.38
+  },
   "conformal": {
     "alpha": 0.1,
     "target_coverage_percent": 90.0,
-    "test_coverage_percent": 90.3,
+    "test_coverage_percent": 90.4,
     "set_sizes": {
       "both": 0,
-      "one": 1145,
-      "empty": 45
+      "one": 1144,
+      "empty": 46
+    },
+    "composition": {
+      "No COPD": {
+        "patients": 1144,
+        "observed_cases": 68,
+        "observed_percent": 5.9
+      },
+      "empty": {
+        "patients": 46,
+        "observed_cases": 19,
+        "observed_percent": 41.3
+      }
     },
     "qhat": 0.3008,
-    "calibration_n": 1189
-  }
+    "calibration_n": 1189,
+    "repeated_splits": {
+      "n_splits": 200,
+      "coverage_mean_percent": 90.5,
+      "coverage_sd_percent": 0.5,
+      "coverage_min_percent": 88.5,
+      "coverage_max_percent": 91.4,
+      "single_label_mean_percent": 96.5,
+      "empty_mean_percent": 3.5,
+      "both_mean_percent": 0.0,
+      "qhat_min": 0.2299,
+      "qhat_max": 0.3701
+    },
+    "note": "Two-label sets need qhat >= 0.5; at this target qhat is below 0.5, so 'both' cannot occur."
+  },
+  "phenotypes": [
+    {
+      "id": 0,
+      "n": 894,
+      "copd_cases": 157,
+      "copd_percent": 17.6,
+      "mean_age": 52.6,
+      "ever_smoked_percent": 100.0,
+      "current_smoker_percent": 100.0,
+      "asthma_percent": 19.2,
+      "mean_bmi": 29.0,
+      "centroid_z": {
+        "RIDAGEYR": -0.025,
+        "SMQ020_ever": 1.194,
+        "MCQ010_asthma": 0.04,
+        "BMXBMI": -0.13,
+        "current_smoker": 2.355
+      }
+    },
+    {
+      "id": 1,
+      "n": 4134,
+      "copd_cases": 156,
+      "copd_percent": 3.8,
+      "mean_age": 54.5,
+      "ever_smoked_percent": 30.5,
+      "current_smoker_percent": 0.0,
+      "asthma_percent": 0.0,
+      "mean_bmi": 29.6,
+      "centroid_z": {
+        "RIDAGEYR": 0.03,
+        "SMQ020_ever": -0.221,
+        "MCQ010_asthma": -0.476,
+        "BMXBMI": -0.04,
+        "current_smoker": -0.425
+      }
+    },
+    {
+      "id": 2,
+      "n": 918,
+      "copd_cases": 122,
+      "copd_percent": 13.3,
+      "mean_age": 51.6,
+      "ever_smoked_percent": 33.7,
+      "current_smoker_percent": 0.0,
+      "asthma_percent": 100.0,
+      "mean_bmi": 31.8,
+      "centroid_z": {
+        "RIDAGEYR": -0.112,
+        "SMQ020_ever": -0.19,
+        "MCQ010_asthma": 2.103,
+        "BMXBMI": 0.308,
+        "current_smoker": -0.425
+      }
+    }
+  ],
+  "phenotype_k": 3
 }
