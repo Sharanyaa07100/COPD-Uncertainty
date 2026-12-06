@@ -20,7 +20,13 @@ a { color: inherit; }
 .nav-links { display:flex; align-items:center; gap:8px; }
 .nav-links a { padding:10px 14px; border-radius:9px; color:#64736e; font-size:13px; font-weight:600; text-decoration:none; }
 .nav-links a:hover,.nav-links a.active { background:#edf5f0; color:#17664f; }
-.main-content { width:min(1120px, 100%); margin:0 auto; padding:44px 28px 64px; flex:1; }
+.main-content {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px) 64px;
+  flex: 1;
+}
 .page-intro { max-width:740px; margin-bottom:30px; }
 .eyebrow { display:flex; align-items:center; gap:8px; color:#347c65; font-size:10px; letter-spacing:1.6px; font-weight:800; margin-bottom:13px; }
 .eyebrow-dot { width:7px; height:7px; background:#48a27f; border-radius:50%; }
@@ -36,10 +42,30 @@ a { color: inherit; }
 .spinner { width:15px; height:15px; border:2px solid #ffffff65; border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .loading-state { padding:28px 0; color:#667770; }
-@media(max-width:640px) {
- .topbar { align-items:flex-start; flex-direction:column; gap:14px; padding:16px 20px; }
- .nav-links { width:100%; }
- .nav-links a { padding:9px 10px; }
- .main-content { padding:30px 17px 45px; }
- .footer { flex-direction:column; padding:16px 20px; }
+@media (max-width: 640px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 20px;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    padding: 9px 10px;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 28px 16px 45px;
+  }
+
+  .footer {
+    flex-direction: column;
+    padding: 16px 20px;
+  }
 }
