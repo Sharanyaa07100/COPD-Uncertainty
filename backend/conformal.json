@@ -1,12 +1,37 @@
 {
   "alpha": 0.1,
   "target_coverage_percent": 90.0,
-  "test_coverage_percent": 90.3,
+  "test_coverage_percent": 90.4,
   "set_sizes": {
     "both": 0,
-    "one": 1145,
-    "empty": 45
+    "one": 1144,
+    "empty": 46
+  },
+  "composition": {
+    "No COPD": {
+      "patients": 1144,
+      "observed_cases": 68,
+      "observed_percent": 5.9
+    },
+    "empty": {
+      "patients": 46,
+      "observed_cases": 19,
+      "observed_percent": 41.3
+    }
   },
   "qhat": 0.3008,
-  "calibration_n": 1189
+  "calibration_n": 1189,
+  "repeated_splits": {
+    "n_splits": 200,
+    "coverage_mean_percent": 90.5,
+    "coverage_sd_percent": 0.5,
+    "coverage_min_percent": 88.5,
+    "coverage_max_percent": 91.4,
+    "single_label_mean_percent": 96.5,
+    "empty_mean_percent": 3.5,
+    "both_mean_percent": 0.0,
+    "qhat_min": 0.2299,
+    "qhat_max": 0.3701
+  },
+  "note": "Two-label sets need qhat >= 0.5; at this target qhat is below 0.5, so 'both' cannot occur."
 }

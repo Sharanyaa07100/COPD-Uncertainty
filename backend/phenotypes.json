@@ -1,0 +1,104 @@
+{
+  "method": "k-means on the five standardized inputs, fitted on the training split",
+  "k_selected": 3,
+  "silhouette_by_k": {
+    "2": 0.3,
+    "3": 0.385,
+    "4": 0.372,
+    "5": 0.373
+  },
+  "scaler_mean": {
+    "RIDAGEYR": 53.54022988505747,
+    "SMQ020_ever": 0.4121110176619008,
+    "MCQ010_asthma": 0.18446874123913654,
+    "BMXBMI": 29.85391084945332,
+    "current_smoker": 0.15278945892907206
+  },
+  "scaler_scale": {
+    "RIDAGEYR": 17.113565305595436,
+    "SMQ020_ever": 0.49221491930210043,
+    "MCQ010_asthma": 0.3878659881257765,
+    "BMXBMI": 7.410954676237499,
+    "current_smoker": 0.35978443569620056
+  },
+  "centroids_z": [
+    [
+      -0.025455988937134636,
+      1.1943745694901935,
+      0.040042847881333284,
+      -0.12987998776333134,
+      2.354772627758412
+    ],
+    [
+      0.03048098288882321,
+      -0.22111406898553518,
+      -0.47559916797685425,
+      -0.03975609565558574,
+      -0.4246694513991785
+    ],
+    [
+      -0.11203270803883665,
+      -0.18965218173212886,
+      2.102610911314058,
+      0.3080171546216391,
+      -0.42466945139918477
+    ]
+  ],
+  "phenotypes": [
+    {
+      "id": 0,
+      "n": 894,
+      "copd_cases": 157,
+      "copd_percent": 17.6,
+      "mean_age": 52.6,
+      "ever_smoked_percent": 100.0,
+      "current_smoker_percent": 100.0,
+      "asthma_percent": 19.2,
+      "mean_bmi": 29.0,
+      "centroid_z": {
+        "RIDAGEYR": -0.025,
+        "SMQ020_ever": 1.194,
+        "MCQ010_asthma": 0.04,
+        "BMXBMI": -0.13,
+        "current_smoker": 2.355
+      }
+    },
+    {
+      "id": 1,
+      "n": 4134,
+      "copd_cases": 156,
+      "copd_percent": 3.8,
+      "mean_age": 54.5,
+      "ever_smoked_percent": 30.5,
+      "current_smoker_percent": 0.0,
+      "asthma_percent": 0.0,
+      "mean_bmi": 29.6,
+      "centroid_z": {
+        "RIDAGEYR": 0.03,
+        "SMQ020_ever": -0.221,
+        "MCQ010_asthma": -0.476,
+        "BMXBMI": -0.04,
+        "current_smoker": -0.425
+      }
+    },
+    {
+      "id": 2,
+      "n": 918,
+      "copd_cases": 122,
+      "copd_percent": 13.3,
+      "mean_age": 51.6,
+      "ever_smoked_percent": 33.7,
+      "current_smoker_percent": 0.0,
+      "asthma_percent": 100.0,
+      "mean_bmi": 31.8,
+      "centroid_z": {
+        "RIDAGEYR": -0.112,
+        "SMQ020_ever": -0.19,
+        "MCQ010_asthma": 2.103,
+        "BMXBMI": 0.308,
+        "current_smoker": -0.425
+      }
+    }
+  ],
+  "note": "Phenotypes describe patient profiles; COPD rates are observed descriptive rates, not used for fitting."
+}

@@ -1,17 +1,261 @@
 {
   "target_sensitivity_percent": 95.0,
-  "refer_cutoff": 0.018,
-  "test_sensitivity_percent": 95.4,
-  "test_npv_percent": 98.9,
-  "test_referred_percent": 68.2,
-  "test_cases_missed": 4,
+  "refer_cutoff": 0.0222,
+  "test_sensitivity_percent": 93.1,
+  "test_specificity_percent": 41.9,
+  "test_npv_percent": 98.7,
+  "test_ppv_percent": 11.2,
+  "test_referred_percent": 60.7,
+  "test_cases_missed": 6,
   "test_cases": 87,
   "sensitivity_ci_95": [
-    90.8,
-    99.1
+    87.1,
+    97.8
   ],
   "npv_ci_95": [
-    97.8,
-    99.8
+    97.6,
+    99.6
+  ],
+  "tradeoff": [
+    {
+      "cutoff_percent": 0.5,
+      "sensitivity_percent": 97.7,
+      "npv_percent": 98.7,
+      "referred_percent": 87.1
+    },
+    {
+      "cutoff_percent": 0.74,
+      "sensitivity_percent": 97.7,
+      "npv_percent": 99.1,
+      "referred_percent": 80.3
+    },
+    {
+      "cutoff_percent": 0.99,
+      "sensitivity_percent": 96.6,
+      "npv_percent": 99.0,
+      "referred_percent": 73.9
+    },
+    {
+      "cutoff_percent": 1.23,
+      "sensitivity_percent": 95.4,
+      "npv_percent": 98.9,
+      "referred_percent": 70.2
+    },
+    {
+      "cutoff_percent": 1.47,
+      "sensitivity_percent": 95.4,
+      "npv_percent": 99.0,
+      "referred_percent": 67.4
+    },
+    {
+      "cutoff_percent": 1.72,
+      "sensitivity_percent": 95.4,
+      "npv_percent": 99.0,
+      "referred_percent": 64.6
+    },
+    {
+      "cutoff_percent": 1.96,
+      "sensitivity_percent": 94.3,
+      "npv_percent": 98.9,
+      "referred_percent": 63.3
+    },
+    {
+      "cutoff_percent": 2.21,
+      "sensitivity_percent": 93.1,
+      "npv_percent": 98.7,
+      "referred_percent": 60.8
+    },
+    {
+      "cutoff_percent": 2.45,
+      "sensitivity_percent": 93.1,
+      "npv_percent": 98.8,
+      "referred_percent": 58.3
+    },
+    {
+      "cutoff_percent": 2.69,
+      "sensitivity_percent": 90.8,
+      "npv_percent": 98.5,
+      "referred_percent": 55.5
+    },
+    {
+      "cutoff_percent": 2.94,
+      "sensitivity_percent": 90.8,
+      "npv_percent": 98.6,
+      "referred_percent": 53.3
+    },
+    {
+      "cutoff_percent": 3.18,
+      "sensitivity_percent": 89.7,
+      "npv_percent": 98.5,
+      "referred_percent": 49.9
+    },
+    {
+      "cutoff_percent": 3.42,
+      "sensitivity_percent": 88.5,
+      "npv_percent": 98.4,
+      "referred_percent": 48.7
+    },
+    {
+      "cutoff_percent": 3.67,
+      "sensitivity_percent": 88.5,
+      "npv_percent": 98.4,
+      "referred_percent": 47.0
+    },
+    {
+      "cutoff_percent": 3.91,
+      "sensitivity_percent": 87.4,
+      "npv_percent": 98.3,
+      "referred_percent": 45.6
+    },
+    {
+      "cutoff_percent": 4.15,
+      "sensitivity_percent": 87.4,
+      "npv_percent": 98.3,
+      "referred_percent": 44.3
+    },
+    {
+      "cutoff_percent": 4.4,
+      "sensitivity_percent": 87.4,
+      "npv_percent": 98.4,
+      "referred_percent": 43.7
+    },
+    {
+      "cutoff_percent": 4.64,
+      "sensitivity_percent": 86.2,
+      "npv_percent": 98.2,
+      "referred_percent": 42.8
+    },
+    {
+      "cutoff_percent": 4.88,
+      "sensitivity_percent": 86.2,
+      "npv_percent": 98.3,
+      "referred_percent": 41.8
+    },
+    {
+      "cutoff_percent": 5.13,
+      "sensitivity_percent": 86.2,
+      "npv_percent": 98.3,
+      "referred_percent": 41.2
+    },
+    {
+      "cutoff_percent": 5.37,
+      "sensitivity_percent": 85.1,
+      "npv_percent": 98.2,
+      "referred_percent": 40.5
+    },
+    {
+      "cutoff_percent": 5.62,
+      "sensitivity_percent": 85.1,
+      "npv_percent": 98.2,
+      "referred_percent": 39.7
+    },
+    {
+      "cutoff_percent": 5.86,
+      "sensitivity_percent": 83.9,
+      "npv_percent": 98.1,
+      "referred_percent": 39.0
+    },
+    {
+      "cutoff_percent": 6.1,
+      "sensitivity_percent": 82.8,
+      "npv_percent": 98.0,
+      "referred_percent": 38.2
+    },
+    {
+      "cutoff_percent": 6.35,
+      "sensitivity_percent": 80.5,
+      "npv_percent": 97.7,
+      "referred_percent": 36.9
+    },
+    {
+      "cutoff_percent": 6.59,
+      "sensitivity_percent": 77.0,
+      "npv_percent": 97.4,
+      "referred_percent": 36.0
+    },
+    {
+      "cutoff_percent": 6.83,
+      "sensitivity_percent": 77.0,
+      "npv_percent": 97.4,
+      "referred_percent": 35.5
+    },
+    {
+      "cutoff_percent": 7.08,
+      "sensitivity_percent": 77.0,
+      "npv_percent": 97.4,
+      "referred_percent": 34.5
+    },
+    {
+      "cutoff_percent": 7.32,
+      "sensitivity_percent": 75.9,
+      "npv_percent": 97.3,
+      "referred_percent": 33.9
+    },
+    {
+      "cutoff_percent": 7.56,
+      "sensitivity_percent": 74.7,
+      "npv_percent": 97.2,
+      "referred_percent": 33.2
+    },
+    {
+      "cutoff_percent": 7.81,
+      "sensitivity_percent": 73.6,
+      "npv_percent": 97.1,
+      "referred_percent": 32.3
+    },
+    {
+      "cutoff_percent": 8.05,
+      "sensitivity_percent": 72.4,
+      "npv_percent": 97.0,
+      "referred_percent": 31.7
+    },
+    {
+      "cutoff_percent": 8.29,
+      "sensitivity_percent": 72.4,
+      "npv_percent": 97.1,
+      "referred_percent": 30.7
+    },
+    {
+      "cutoff_percent": 8.54,
+      "sensitivity_percent": 71.3,
+      "npv_percent": 97.0,
+      "referred_percent": 29.8
+    },
+    {
+      "cutoff_percent": 8.78,
+      "sensitivity_percent": 70.1,
+      "npv_percent": 96.9,
+      "referred_percent": 28.9
+    },
+    {
+      "cutoff_percent": 9.03,
+      "sensitivity_percent": 67.8,
+      "npv_percent": 96.7,
+      "referred_percent": 27.8
+    },
+    {
+      "cutoff_percent": 9.27,
+      "sensitivity_percent": 67.8,
+      "npv_percent": 96.8,
+      "referred_percent": 27.1
+    },
+    {
+      "cutoff_percent": 9.51,
+      "sensitivity_percent": 64.4,
+      "npv_percent": 96.5,
+      "referred_percent": 26.6
+    },
+    {
+      "cutoff_percent": 9.76,
+      "sensitivity_percent": 64.4,
+      "npv_percent": 96.5,
+      "referred_percent": 26.1
+    },
+    {
+      "cutoff_percent": 10.0,
+      "sensitivity_percent": 63.2,
+      "npv_percent": 96.4,
+      "referred_percent": 25.3
+    }
   ]
 }

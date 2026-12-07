@@ -37,5 +37,6 @@ Thumbs.db
 !backend/final_model.pkl
 
 # Required runtime artifacts
-!backend/bootstrap_models.pkl
+!backend/interval_table.json
+!backend/phenotypes.json
 !backend/screening.json
